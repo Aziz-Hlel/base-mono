@@ -3,7 +3,7 @@ import { authMiddleware } from '@/middlewares/authenticate';
 import { validateMiddleware } from '@/middlewares/validate.middleware';
 import type { SucessResponseParams } from '@/types/express';
 import type { RouteParameter } from '@asteasolutions/zod-to-openapi/dist/openapi-registry';
-import type { UserRole } from '@base-monorepo-v2/db/prisma';
+import type { AccountRole } from '@base-monorepo-v2/db/prisma';
 import type { NextFunction, Request, RequestHandler, Response, Router } from 'express';
 import type { z, ZodType } from 'zod';
 import { serverRegistry } from '.';
@@ -55,7 +55,7 @@ export type ApiRoute<
   tags?: string[];
 
   auth: TAuth;
-  userRoles: UserRole[];
+  userRoles: AccountRole[];
 
   validate: {
     body?: TBody;
@@ -82,7 +82,7 @@ export type ApiRoute<
 
   controller: (
     req: Request<z.infer<TParams>, unknown, z.infer<TBody>, z.infer<TQuery>> & {
-      user: TAuth extends true ? { id: string; role: UserRole } : never;
+      user: TAuth extends true ? { id: string; role: AccountRole } : never;
     },
     res: Response<SucessResponseParams<z.infer<TResBody>>>,
     next: NextFunction,

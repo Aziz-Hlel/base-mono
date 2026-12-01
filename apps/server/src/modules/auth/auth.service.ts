@@ -15,13 +15,13 @@ import type { AuthTokenRes } from '@base-monorepo-v2/contracts/schemas/auth/auth
 import type { LoginInput } from '@base-monorepo-v2/contracts/schemas/auth/login.req';
 import type { OauthReq } from '@base-monorepo-v2/contracts/schemas/auth/oauth.req';
 import type { RegisterInput } from '@base-monorepo-v2/contracts/schemas/auth/register.req';
-import { Prisma, type UserRole } from '@base-monorepo-v2/db/prisma';
+import { AccountRole, AccountStatus, Prisma } from '@base-monorepo-v2/db/prisma';
 import { passwordService } from './password.service';
 import { sessionService } from './session.service';
 
 class AuthService {
   async register(input: RegisterInput): Promise<AuthTokenRes> {
-    const existing = await prisma.user.findUnique({
+    const existing = await prisma.account.findUnique({
       where: { email: input.email },
       select: { id: true },
     });
@@ -34,12 +34,14 @@ class AuthService {
 
     const hashedPassword = await passwordService.hashPassword(input.password);
 
-    let user;
+    let account;
     try {
-      user = await prisma.user.create({
+      account = await prisma.account.create({
         data: {
           email: input.email,
           password: hashedPassword,
+          role: AccountRole.USER,
+          status: AccountStatus.ACTIVE,
         },
         select: { id: true, role: true },
       });
@@ -60,18 +62,18 @@ class AuthService {
 
     // Kept outside the try on purpose: a Redis failure while issuing the session must not be
     // mistaken for (or swallowed by) the DB error handling above.
-    return sessionService.issue(user.id, user.role);
+    return sessionService.issue(account.id, account.role);
   }
 
   async login(input: LoginInput): Promise<AuthTokenRes> {
-    const user = await prisma.user.findUnique({
+    const account = await prisma.account.findUnique({
       where: { email: input.email },
       select: { id: true, role: true, password: true },
     });
 
     const INVALID_CREDENTIALS = 'Invalid email or password';
 
-    if (!user || !user.password) {
+    if (!account || !account.password) {
       // Timing-safe: always hash to prevent timing attacks revealing account existence
       await passwordService.hashPassword(input.password);
       throw new UnauthorizedException(INVALID_CREDENTIALS, {
@@ -80,7 +82,7 @@ class AuthService {
       });
     }
 
-    const isValid = await passwordService.comparePassword(input.password, user.password);
+    const isValid = await passwordService.comparePassword(input.password, account.password);
     if (!isValid) {
       throw new UnauthorizedException(INVALID_CREDENTIALS, {
         code: ERROR_CODES.AUTH.INVALID_CREDENTIALS,
@@ -88,7 +90,7 @@ class AuthService {
       });
     }
 
-    return sessionService.issue(user.id, user.role);
+    return sessionService.issue(account.id, account.role);
   }
 
   // Thin delegations: the controller only talks to authService, and the rules live in sessionService.
@@ -135,43 +137,49 @@ class AuthService {
     authId: string,
     email: string,
     emailVerified: boolean,
-  ): Promise<{ id: string; role: UserRole }> {
-    const exisitingUser = await prisma.user.findUnique({
+  ): Promise<{ id: string; role: AccountRole }> {
+    const existingAccount = await prisma.account.findUnique({
       where: { email },
       select: { id: true, role: true, email: true, isEmailVerified: true, authId: true },
     });
 
-    if (exisitingUser) {
-      const userUpdatedData: Prisma.UserUpdateInput = {};
-      if (exisitingUser.isEmailVerified !== emailVerified) {
-        userUpdatedData.isEmailVerified = emailVerified;
+    if (existingAccount) {
+      const accountUpdateData: Prisma.AccountUpdateInput = {};
+      if (existingAccount.isEmailVerified !== emailVerified) {
+        accountUpdateData.isEmailVerified = emailVerified;
       }
-      if (exisitingUser.authId && exisitingUser.authId !== authId) {
-        userUpdatedData.authId = authId;
+      if (existingAccount.authId && existingAccount.authId !== authId) {
+        accountUpdateData.authId = authId;
         logger.warn(
           {
-            userId: exisitingUser.id,
+            userId: existingAccount.id,
             email,
-            previousAuthId: exisitingUser.authId,
+            previousAuthId: existingAccount.authId,
             newAuthId: authId,
           },
           'OAuth authId overwritten',
         );
       }
-      if (Object.keys(userUpdatedData).length !== 0) {
-        await prisma.user.update({
-          where: { id: exisitingUser.id },
+      if (Object.keys(accountUpdateData).length !== 0) {
+        await prisma.account.update({
+          where: { id: existingAccount.id },
           data: { isEmailVerified: true },
           select: { id: true, role: true },
         });
       }
 
-      return exisitingUser;
+      return existingAccount;
     }
 
     try {
-      return await prisma.user.create({
-        data: { email, authId, isEmailVerified: emailVerified },
+      return await prisma.account.create({
+        data: {
+          email,
+          authId,
+          isEmailVerified: emailVerified,
+          role: AccountRole.USER,
+          status: AccountStatus.ACTIVE,
+        },
         select: { id: true, role: true },
       });
     } catch (error) {

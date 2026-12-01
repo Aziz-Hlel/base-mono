@@ -9,7 +9,7 @@ datasource db {
   provider = "postgresql"
 }
 
-enum UserRole {
+enum AccountRole {
   SYSTEM
   SUPER_ADMIN
   ADMIN
@@ -26,38 +26,39 @@ enum Gender {
   FEMALE
 }
 
-model User {
-  id              String   @id @default(uuid()) @db.Uuid
-  email           String   @db.VarChar(255)
-  password        String?  @db.VarChar(255)
-  role            UserRole @default(USER)
-  authId          String?  @db.VarChar(255)
-  username        String?  @db.VarChar(255)
-  isEmailVerified Boolean  @default(false)
+model Account {
+  id              String        @id @default(uuid()) @db.Uuid
+  email           String        @db.VarChar(255)
+  password        String?       @db.VarChar(255)
+  role            AccountRole
+  status          AccountStatus
+  authId          String?       @db.VarChar(255)
+  username        String?       @db.VarChar(255)
+  isEmailVerified Boolean       @default(false)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  profile Profile?
+  user    User?
   devices Device[]
 
   @@unique([email])
   @@unique([authId])
-  @@map("users")
+  @@map("accounts")
 }
 
-model Profile {
+model User {
   id        String    @id @default(uuid()) @db.Uuid
   firstName String    @db.VarChar(255)
   lastName  String    @db.VarChar(255)
-  gender    Gender
+  gender    Gender?
   phone     String?   @db.VarChar(15)
   birthday  DateTime? @db.Date
 
-  user User @relation(fields: [id], references: [id])
+  account Account @relation(fields: [id], references: [id])
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@map("profiles")
+  @@map("users")
 }
