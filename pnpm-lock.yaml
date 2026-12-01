@@ -73,8 +73,8 @@ importers:
         specifier: workspace:*
         version: link:packages/config
       '@infisical/cli':
-        specifier: ^0.44.11
-        version: 0.44.15
+        specifier: ^0.45.8
+        version: 0.45.15
       '@trivago/prettier-plugin-sort-imports':
         specifier: ^6.0.2
         version: 6.0.2(prettier@3.9.8)
@@ -987,8 +987,8 @@ packages:
     peerDependencies:
       hono: ^4
 
-  '@infisical/cli@0.44.15':
-    resolution: {integrity: sha512-v1PdV/MPnOrhUfSAMvjxW3URA1mK5nQYy4f7akKX1QyxHbXVWTOaVZCf4r8/abJ5CKDLyuWGIhxjc3Mg63eu9g==}
+  '@infisical/cli@0.45.15':
+    resolution: {integrity: sha512-I8sg9H051g2CyuJgz0n6TP8eyRfpo37uAEg/aJiBmEXN3XAAD4XM2nDmJt6q0Lm+RoRDWj4JZYuEL+rxDGcRXw==}
     hasBin: true
 
   '@ioredis/commands@1.5.0':
@@ -5263,7 +5263,7 @@ snapshots:
     dependencies:
       hono: 4.13.8
 
-  '@infisical/cli@0.44.15':
+  '@infisical/cli@0.45.15':
     dependencies:
       tar: 7.5.23
       yauzl: 3.4.0
