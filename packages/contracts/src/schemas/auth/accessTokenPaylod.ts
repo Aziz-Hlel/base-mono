@@ -1,4 +1,4 @@
-import { AccountRole } from '@base-monorepo-v2/db/prisma';
+import { AccountRole } from '@base-monorepo/db/prisma';
 import { z } from 'zod';
 
 export const accessTokenPayloadSchema = z.object({

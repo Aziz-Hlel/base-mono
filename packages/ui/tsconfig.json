@@ -1,11 +1,11 @@
 {
-  "extends": "@base-monorepo-v2/config/tsconfig.base.json",
+  "extends": "@base-monorepo/config/tsconfig.base.json",
   "compilerOptions": {
     "jsx": "react-jsx",
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "types": [],
     "paths": {
-      "@base-monorepo-v2/ui/*": ["./src/*"]
+      "@base-monorepo/ui/*": ["./src/*"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx"],

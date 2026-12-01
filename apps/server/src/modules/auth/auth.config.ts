@@ -1,4 +1,4 @@
-import { isProd } from '@base-monorepo-v2/env/server';
+import { isProd } from '@base-monorepo/env/server';
 
 const bcryptRounds = 12;
 

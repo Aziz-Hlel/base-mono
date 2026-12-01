@@ -1,11 +1,11 @@
 import { useTheme } from '@/components/theme-provider';
-import { Button } from '@base-monorepo-v2/ui/components/button';
+import { Button } from '@base-monorepo/ui/components/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@base-monorepo-v2/ui/components/dropdown-menu';
+} from '@base-monorepo/ui/components/dropdown-menu';
 import { Moon, Sun } from 'lucide-react';
 
 export function ModeToggle() {

@@ -1,5 +1,5 @@
 {
-  "name": "@base-monorepo-v2/redis",
+  "name": "@base-monorepo/redis",
   "private": true,
   "type": "module",
   "exports": {
@@ -11,12 +11,12 @@
     "build": "tsc"
   },
   "dependencies": {
-    "@base-monorepo-v2/env": "workspace:*",
+    "@base-monorepo/env": "workspace:*",
     "ioredis": "catalog:",
     "dotenv": "catalog:"
   },
   "devDependencies": {
-    "@base-monorepo-v2/config": "workspace:*",
+    "@base-monorepo/config": "workspace:*",
     "typescript": "catalog:"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "@base-monorepo-v2/env",
+  "name": "@base-monorepo/env",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -17,7 +17,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@base-monorepo-v2/config": "workspace:*",
+    "@base-monorepo/config": "workspace:*",
     "typescript": "catalog:"
   }
 }

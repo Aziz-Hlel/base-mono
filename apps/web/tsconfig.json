@@ -10,7 +10,7 @@
     "rootDirs": [".", "./.react-router/types"],
     "paths": {
       "@/*": ["./src/*"],
-      "@base-monorepo-v2/ui/*": ["../../packages/ui/src/*"]
+      "@base-monorepo/ui/*": ["../../packages/ui/src/*"]
     },
     "esModuleInterop": true,
     "verbatimModuleSyntax": true,

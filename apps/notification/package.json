@@ -10,17 +10,17 @@
     "start": "node dist/index.mjs"
   },
   "dependencies": {
-    "@base-monorepo-v2/env": "workspace:*",
-    "@base-monorepo-v2/redis": "workspace:*",
-    "@base-monorepo-v2/contracts": "workspace:*",
-    "@base-monorepo-v2/db": "workspace:*",
+    "@base-monorepo/env": "workspace:*",
+    "@base-monorepo/redis": "workspace:*",
+    "@base-monorepo/contracts": "workspace:*",
+    "@base-monorepo/db": "workspace:*",
     "bullmq": "catalog:",
     "firebase-admin": "catalog:",
     "pino": "catalog:",
     "ioredis": "catalog:"
   },
   "devDependencies": {
-    "@base-monorepo-v2/config": "workspace:*",
+    "@base-monorepo/config": "workspace:*",
     "@types/node": "catalog:",
     "tsdown": "^0.23.0",
     "typescript": "catalog:"

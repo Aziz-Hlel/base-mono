@@ -1,4 +1,4 @@
-import serverENV from '@base-monorepo-v2/env/server';
+import serverENV from '@base-monorepo/env/server';
 
 const ENV = serverENV;
 

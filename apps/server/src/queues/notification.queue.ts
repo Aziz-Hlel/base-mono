@@ -1,6 +1,6 @@
 import redis from '@/redis/init';
-import QUEUE_NAMES from '@base-monorepo-v2/contracts/queues/names';
-import type { NotificationMessage } from '@base-monorepo-v2/contracts/queues/types/notification.message';
+import QUEUE_NAMES from '@base-monorepo/contracts/queues/names';
+import type { NotificationMessage } from '@base-monorepo/contracts/queues/types/notification.message';
 import { Queue } from 'bullmq';
 
 type AddNotificationProps = {

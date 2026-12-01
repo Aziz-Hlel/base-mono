@@ -19,7 +19,10 @@ const TITLE_TEXT = `
  `;
 
 export function meta({}: Route.MetaArgs) {
-  return [{ title: 'base-monorepo-v2' }, { name: 'description', content: 'base-monorepo-v2 is a web application' }];
+  return [
+    { title: 'base-monorepo' },
+    { name: 'description', content: 'base-monorepo is a web application' },
+  ];
 }
 
 export default function Home() {

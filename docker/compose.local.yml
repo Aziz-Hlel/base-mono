@@ -1,4 +1,4 @@
-name: base-monorepo-v2-local
+name: base-monorepo-local
 
 services:
   db:

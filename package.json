@@ -1,5 +1,5 @@
 {
-  "name": "base-monorepo-v2",
+  "name": "base-monorepo",
   "private": true,
   "workspaces": {
     "packages": [
@@ -68,7 +68,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@base-monorepo-v2/config": "workspace:*",
+    "@base-monorepo/config": "workspace:*",
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
     "@types/node": "catalog:",
     "husky": "^9.1.7",
